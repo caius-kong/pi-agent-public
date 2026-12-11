@@ -1,0 +1,152 @@
+{
+  "lastChangelogVersion": "1.9.1",
+  "theme": "dark",
+  "defaultProvider": "custom",
+  "defaultModel": "deepseek-v4.1-flash",
+  "defaultThinkingLevel": "high",
+  "defaultTools": [
+    "+codemode"
+  ],
+  "modelThinkingLevels": {
+    "custom/gpt-6.2-sol": "medium",
+    "custom/gpt-6.1-terra": "high"
+  },
+  "packages": [
+    "npm:pi-subagents",
+    "npm:pi-web-access",
+    "npm:@narumitw/pi-btw",
+    "https://github.com/cathrynlavery/diagram-design",
+    "npm:pi-cc-extensions",
+    "https://github.com/ayghri/i-have-adhd",
+    "git:github.com/mvanhorn/last30days-skill",
+    "git:github.com/typesafe-ai/skills",
+    "git:github.com/leonxlnx/taste-skill",
+    "git:github.com/tw93/Mole",
+    {
+      "source": "npm:@dietrichgebert/ponytail",
+      "extensions": [],
+      "skills": [
+        "!**/ponytail-debt/**",
+        "!**/ponytail-gain/**",
+        "!**/ponytail-help/**"
+      ]
+    },
+    {
+      "source": "git:github.com/mattpocock/skills",
+      "skills": [
+        "!**/perfect-docs/**",
+        "!**/software-factory/**",
+        "!**/git-guardrails-claude-code/**",
+        "!**/migrate-to-shoehorn/**",
+        "!**/scaffold-exercises/**",
+        "!**/setup-pre-commit/**"
+      ]
+    },
+    {
+      "source": "git:github.com/anthropics/skills",
+      "skills": [
+        "!**/academy-guide/**",
+        "!**/algorithmic-art/**",
+        "!**/brand-guidelines/**",
+        "!**/canvas-design/**",
+        "!**/claude-api/**",
+        "!**/docx/**",
+        "!**/internal-comms/**",
+        "!**/mcp-builder/**",
+        "!**/pdf/**",
+        "!**/pptx/**",
+        "!**/slack-gif-creator/**",
+        "!**/template/**",
+        "!**/theme-factory/**",
+        "!**/web-artifacts-builder/**",
+        "!**/xlsx/**"
+      ]
+    }
+  ],
+  "sessionBudget": {
+    "maxCostUsd": 5,
+    "mode": "enforce"
+  },
+  "permission-gate": {
+    "yolo": true
+  },
+  "subagents": {
+    "defaultModel": "custom/deepseek-v4.1-flash",
+    "defaultThinking": "high",
+    "artifactDir": "temp",
+    "agentOverrides": {
+      "oracle": {
+        "model": "custom/gpt-6.2-sol",
+        "thinking": "high"
+      },
+      "worker": {
+        "model": "custom/deepseek-v4.1-flash",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "custom/glm-5.3-flash",
+        "thinking": "high",
+        "toolBudget": {
+          "soft": 140,
+          "hard": 170
+        }
+      },
+      "scout": {
+        "model": "custom/deepseek-v4.1-flash",
+        "thinking": "low"
+      },
+      "researcher": {
+        "model": "custom/deepseek-v4.1-flash",
+        "thinking": "high"
+      },
+      "plan": {
+        "model": "custom/gpt-6.2-sol",
+        "thinking": "medium"
+      }
+    }
+  },
+  "tuiMode": "regular",
+  "enableInstallTelemetry": false,
+  "extensions": [
+    "~/.hindsight/coding-agents/dist/pi.js"
+  ],
+  "auto-compact": {
+    "enable": true,
+    "compressionThresholdPercent": 40,
+    "enableCostTiersOverrideThreshold": true
+  },
+  "auto-agent-loop": {
+    "enable": true,
+    "flash-model": "custom/deepseek-v4.1-flash",
+    "flash-thinking": "high",
+    "jev-model": "custom/jev-1.14",
+    "jev-context-window": 262144,
+    "max-loop": 3,
+    "timeout-ms": 600000
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.67.0",
+    "{\"source\":\"npm:pi-atelier\",\"scope\":\"user\"}": "0.18.0",
+    "{\"source\":\"npm:pi-cc-extensions\",\"scope\":\"user\"}": "1.0.26"
+  },
+  "fullscreenExitOutput": "transcript",
+  "fullscreenScrollbar": "auto",
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "skills": [
+    "!twg-agentic-search",
+    "!twg-artifacts",
+    "!twg-context-discovery",
+    "!twg-engineering-work",
+    "!twg-jira-resolve-merged-work",
+    "!twg-responsibility-routing",
+    "!twg-space-creation",
+    "!twg-status-rollups"
+  ]
+}

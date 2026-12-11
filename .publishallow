@@ -1,0 +1,2 @@
+agent/jobs/logs/.gitkeep  # 0-byte placeholder; agent/jobs/.gitignore keeps real cron logs out of git
+herdr-plugins/bark-notify/.env.example  # template of placeholders only (BARK_KEY=your-device-key); .gitignore ignores .env itself

@@ -1,0 +1,37 @@
+{
+  "subagents": {
+    "defaultModel": "custom/deepseek-v4.1-flash",
+    "defaultThinking": "high",
+    "artifactDir": "temp",
+    "agentOverrides": {
+      "oracle": {
+        "model": "custom/gpt-6.2-sol",
+        "thinking": "high"
+      },
+      "worker": {
+        "model": "custom/deepseek-v4.1-flash",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "custom/glm-5.3-flash",
+        "thinking": "high",
+        "toolBudget": {
+          "soft": 140,
+          "hard": 170
+        }
+      },
+      "scout": {
+        "model": "custom/deepseek-v4.1-flash",
+        "thinking": "low"
+      },
+      "researcher": {
+        "model": "custom/deepseek-v4.1-flash",
+        "thinking": "high"
+      },
+      "plan": {
+        "model": "custom/gpt-6.2-sol",
+        "thinking": "medium"
+      }
+    }
+  }
+}
