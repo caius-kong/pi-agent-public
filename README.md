@@ -45,7 +45,7 @@ HINDSIGHT_API_TOKEN=<key> ./bootstrap.sh --hindsight-api-url https://<machine>.<
 
 ## 安装源
 
-两个源装同一套 pi 配置，公开源少几个不进公开仓的目录：`agent/models.json`、`agent/jobs`、`evals`、`docs`。
+两个源装同一套 pi 配置，公开源少几个不进公开仓的目录：`agent/models.json`、`evals`、`docs`。
 
 | 源 | URL |
 |---|---|

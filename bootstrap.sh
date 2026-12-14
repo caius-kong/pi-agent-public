@@ -34,7 +34,7 @@
 
 set -euo pipefail
 
-# 两个安装源: PI_REPO_URL 是公开构建物, PI_PRIVATE_REPO_URL 是私有源(多出 held 单元: 模型目录、jobs、evals、docs)。
+# 两个安装源: PI_REPO_URL 是公开构建物, PI_PRIVATE_REPO_URL 是私有源(多出 held 单元: 模型目录、evals、docs)。
 PI_REPO_URL="${PI_REPO_URL:-https://github.com/caius-kong/pi-agent-public.git}"
 PI_PRIVATE_REPO_URL="${PI_PRIVATE_REPO_URL:-git@github.com:caius-kong/pi-agent.git}"
 

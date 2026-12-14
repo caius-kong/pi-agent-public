@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晨报</title>
+<style>
+  html{font-size:16px}
+  @media (min-width:1500px){ html{font-size:17px} }
+  :root{
+    --bg:#F5F6F4; --rail:#EFEFEC; --ink:#15171A; --muted:#6E7570;
+    --rule:#DDE0DC; --accent:#2F6B4F; --sel:#E3E7E2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:1rem/1.6 -apple-system,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{display:grid;grid-template-columns:264px 1fr;height:100vh}
+
+  /* 左：日期 */
+  .rail{background:var(--rail);border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+  .rail-head{padding:22px 18px 14px;border-bottom:1px solid var(--rule)}
+  .rail-head h1{margin:0;font-size:1.1rem;font-weight:600;letter-spacing:.08em}
+  .rail-head p{margin:.35rem 0 0;color:var(--muted);font-size:.74rem;font-variant-numeric:tabular-nums}
+  .rail-head b{color:var(--accent);font-weight:600}
+  #reset{
+    margin-top:.5rem;padding:0;border:0;background:none;cursor:pointer;
+    color:var(--muted);font:inherit;font-size:.72rem;text-decoration:underline;
+  }
+  #reset:hover{color:var(--accent)}
+  .list{overflow-y:auto;flex:1;padding:6px 0}
+  .row{
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;
+    width:100%;padding:9px 16px 9px 18px;border:0;border-left:3px solid transparent;
+    background:none;text-align:left;cursor:pointer;color:inherit;font:inherit;
+  }
+  .row:hover{background:#E7E7E3}
+  .row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .row.sel{background:var(--sel);border-left-color:var(--accent)}
+  .row .dt{font:600 .95rem/1.4 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+  .row.read .dt{color:var(--muted);font-weight:500}
+  .row .dw{color:var(--muted);font-size:.72rem;font-weight:400}
+  .row .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .row.read .dot{background:transparent;border:1px solid var(--rule)}
+
+  /* 右：内容 */
+  .pane{min-height:0;background:#FDFDFC;display:flex}
+  .pane iframe{flex:1;width:100%;height:100%;border:0;display:block}
+  .hint{
+    margin:auto;color:var(--muted);font-size:.85rem;text-align:center;padding:2rem;
+  }
+
+  @media (max-width:820px){
+    .shell{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto}
+    .rail{border-right:0;border-bottom:1px solid var(--rule)}
+    .list{display:flex;overflow-x:auto;padding:4px}
+    .row{min-width:120px;border-left:0;border-bottom:3px solid transparent;padding:8px 10px}
+    .row.sel{border-left:0;border-bottom-color:var(--accent)}
+    .row .dw{display:none}
+    .pane{height:calc(100vh - 130px)}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-head">
+      <h1>晨报</h1>
+      <p id="sub"></p>
+      <button id="reset" type="button">全部标为未读</button>
+    </div>
+    <div class="list" id="list" role="listbox" aria-label="日期"></div>
+  </aside>
+  <main class="pane" id="pane">
+    <p class="hint" id="hint">← 选一天</p>
+  </main>
+</div>
+
+<script>/*DATA*/</script>
+<script>
+const DOW=['周日','周一','周二','周三','周四','周五','周六'];
+const KEY='brief-read-v1';
+const SEL_KEY='brief-sel-v1';
+const store={
+  load(){ try{ return new Set(JSON.parse(localStorage.getItem(KEY)||'[]')); }catch(e){ return new Set(); } },
+  save(s){ try{ localStorage.setItem(KEY,JSON.stringify([...s])); }catch(e){} }
+};
+const read=store.load();
+const savedSel=(()=>{ try{ return localStorage.getItem(SEL_KEY); }catch(e){ return null; } })();
+
+const list=document.getElementById('list');
+const pane=document.getElementById('pane');
+list.innerHTML=window.DAYS.map(d=>{
+  const dt=new Date(d+'T00:00:00');
+  const isRead=read.has(d);
+  return `<button class="row ${isRead?'read':'unread'}" role="option" aria-selected="false" data-date="${d}">
+    <span class="dt">${d.slice(5)}</span>
+    <span class="dw">${DOW[dt.getDay()]}</span>
+    <span class="dot"></span>
+  </button>`;
+}).join('');
+
+function updateCount(){
+  const unread=list.querySelectorAll('.row.unread').length;
+  const total=window.DAYS.length;
+  document.getElementById('sub').innerHTML=
+    `${total} 天 · ${unread?`<b>${unread} 天未读</b>`:'全部已读'}`;
+}
+updateCount();
+
+let current=null;
+function select(date){
+  if(current===date) return;
+  current=date;
+  list.querySelectorAll('.row').forEach(r=>{
+    const on=r.dataset.date===date;
+    r.classList.toggle('sel',on);
+    r.setAttribute('aria-selected',on?'true':'false');
+    if(on) r.scrollIntoView({block:'nearest'});
+  });
+  let frame=pane.querySelector('iframe');
+  if(!frame){
+    document.getElementById('hint')?.remove();
+    frame=document.createElement('iframe');
+    pane.appendChild(frame);
+  }
+  try{ localStorage.setItem(SEL_KEY,date); }catch(e){}
+  frame.src=window.DATA_DIR+date+'.html';
+  frame.title=`${date} 晨报`;
+  if(!read.has(date)){
+    read.add(date);
+    store.save(read);
+    const row=list.querySelector(`.row[data-date="${date}"]`);
+    row.classList.remove('unread');
+    row.classList.add('read');
+    updateCount();
+  }
+}
+
+list.addEventListener('click',e=>{
+  const r=e.target.closest('.row'); if(r) select(r.dataset.date);
+});
+list.addEventListener('keydown',e=>{
+  const i=window.DAYS.indexOf(current);
+  if(e.key==='ArrowDown'){e.preventDefault(); select(window.DAYS[Math.min(i+1,window.DAYS.length-1)]);}
+  if(e.key==='ArrowUp'){e.preventDefault(); select(window.DAYS[Math.max(i-1,0)]);}
+});
+
+select(window.DAYS.includes(savedSel)?savedSel:window.DAYS[0]);
+
+document.getElementById('reset').addEventListener('click',()=>{
+  read.clear();
+  store.save(read);
+  list.querySelectorAll('.row').forEach(r=>{r.classList.remove('read');r.classList.add('unread');});
+  updateCount();
+});
+</script>
+</body>
+</html>
