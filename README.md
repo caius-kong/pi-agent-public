@@ -10,7 +10,7 @@ curl -fsSL https://raw.githubusercontent.com/caius-kong/pi-agent-public/main/boo
 
 这一条就够了，重跑即刷新。只在 macOS 上验证过。装完补凭据：`pi auth check --provider <p>`。
 
-## 两个安装源
+### 安装源
 
 | 源 | URL | 与公开源的差别 |
 |---|---|---|
@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/caius-kong/pi-agent-public/main/boo
 
 已装过另一个源时重跑不报错：origin 改指过去，`agent/settings.json` 用新源的版本。工作区有未提交改动或未推送提交时脚本拒绝切换。
 
-## 参数（可选）
+### 参数
 
 ```bash
 curl -fsSL .../bootstrap.sh | bash -s -- --default-provider zai
@@ -41,13 +41,13 @@ curl -fsSL .../bootstrap.sh | bash -s -- --default-provider zai
 | `--rtk <install\|skip>` | 缺 rtk 二进制时是否跑官方 installer，默认 `install` |
 | `--ponytail-mode <off\|lite\|full\|ultra\|skip>` | 写入 ponytail `defaultMode`，默认 `off` |
 
-## 凭据
+### 凭据
 
 不给 provider 参数时完全不碰凭据。给了则按序解析：`~/.pi/agent/auth.json` 已有该 provider → `--keys-file` 条目 → 同名环境变量；都没有就跳过，若它正是默认 provider 则报错退出。
 
 变量名 `DEEPSEEK_API_KEY`、`ZAI_API_KEY`、`OPENAI_API_KEY`（custom 用后者）、`HINDSIGHT_API_TOKEN`。凭据不进命令行参数。落盘 `~/.pi/agent/auth.json`（0600）、`~/.hindsight/coding-agent.json`（0600）。
 
-## 已知约束
+### 重跑与冲突
 
 `agent/settings.json` 有本地改动时刷新会被 `git pull` 冲突拦截：先 `git -C ~/.pi checkout -- agent/settings.json` 再重跑。装了 Hindsight 后该文件必然有本地改动，重跑时要带上原来的 `--hindsight-api-url`，否则 Hindsight 扩展登记会丢。
 
